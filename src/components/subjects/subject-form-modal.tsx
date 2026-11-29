@@ -43,8 +43,8 @@ function SubjectForm({ isOpen, onClose, subject }: Props) {
   const [intensity, setIntensity] = useState(String(subject?.intensity ?? 1));
   const [color, setColor] = useState(subject?.color ?? DEFAULT_SUBJECT_COLOR);
   const [notaMinima, setNotaMinima] = useState(subject?.notaMinima?.toString() ?? '');
-  const [preset, setPreset] = useState<CategoryPresetId>('none');
-  const [cats, setCats] = useState<CategoryDraft[]>(presetCategories('none'));
+  const [preset, setPreset] = useState<CategoryPresetId>('saber-hacer-ser');
+  const [cats, setCats] = useState<CategoryDraft[]>(presetCategories('saber-hacer-ser'));
   const [activityWeights, setActivityWeights] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);

@@ -110,9 +110,9 @@ export function OnboardingFlow() {
   const [selectedSubjectForInitialGrades, setSelectedSubjectForInitialGrades] =
     useState<string>('Matemáticas');
 
-  // Esquema y notas (Exámenes + Tareas)
+  // Esquema y notas (Saber/Hacer/Ser 50/30/20)
   const [focusPresetId, setFocusPresetId] =
-    useState<CategoryPresetId>('examenes-tareas');
+    useState<CategoryPresetId>('saber-hacer-ser');
   const [gradesDraft, setGradesDraft] = useState<BulkGradesDraft>({
     totalExams: 2,
     examGrades: [],
@@ -154,7 +154,8 @@ export function OnboardingFlow() {
       notaMinima: safeMin,
       periodosPorAno: periodCount,
       currentPeriod: clampedPeriod,
-      periodWeights: distributeEqually(periodCount),
+      periodWeights:
+        periodCount === 3 ? [30, 40, 30] : distributeEqually(periodCount),
     });
 
     return { trimmedName, safeMin, clampedPeriod };

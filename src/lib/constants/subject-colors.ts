@@ -29,16 +29,6 @@ export const CATEGORY_PRESETS: {
   hint: string;
   categories: { name: string; weight: number }[];
 }[] = [
-  { id: 'none', label: 'Sin categorías', hint: 'Notas 100%', categories: [{ name: 'Notas', weight: 100 }] },
-  {
-    id: 'examenes-tareas',
-    label: 'Exámenes + Tareas',
-    hint: '40/60',
-    categories: [
-      { name: 'Exámenes', weight: 40 },
-      { name: 'Tareas y Trabajos', weight: 60 },
-    ],
-  },
   {
     id: 'saber-hacer-ser',
     label: 'Saber/Hacer/Ser',
@@ -50,6 +40,15 @@ export const CATEGORY_PRESETS: {
     ],
   },
   {
+    id: 'examenes-tareas',
+    label: 'Exámenes + Tareas',
+    hint: '40/60',
+    categories: [
+      { name: 'Exámenes', weight: 40 },
+      { name: 'Tareas y Trabajos', weight: 60 },
+    ],
+  },
+  {
     id: 'saber-hacer',
     label: 'Saber/Hacer',
     hint: '60/40',
@@ -58,6 +57,7 @@ export const CATEGORY_PRESETS: {
       { name: 'Hacer', weight: 40 },
     ],
   },
+  { id: 'none', label: 'Sin categorías', hint: 'Notas 100%', categories: [{ name: 'Notas', weight: 100 }] },
   {
     id: 'custom',
     label: 'Personalizado',

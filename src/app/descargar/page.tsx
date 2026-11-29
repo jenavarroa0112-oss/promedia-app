@@ -72,7 +72,7 @@ export default function DescargarPage() {
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <a
-            href="https://github.com/jenavarroa0112-oss/promedia-app/releases/download/v1.0.0/promedia-v1.0.0.apk"
+            href="https://github.com/jenavarroa0112-oss/promedia/releases/download/v1.0.0/promedia-v1.0.0.apk"
             target="_blank"
             rel="noopener noreferrer"
             className={buttonClasses({

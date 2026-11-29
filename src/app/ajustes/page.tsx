@@ -106,7 +106,7 @@ export default function AjustesPage() {
   };
 
   const applyPeriodCount = async (target: 3 | 4) => {
-    const weights = distributeEqually(target);
+    const weights = target === 3 ? [30, 40, 30] : distributeEqually(target);
     await patchConfig({ periodosPorAno: target, periodWeights: weights });
     setConfirmThreePeriods(false);
     toast.success(`Año configurado a ${target} períodos`);

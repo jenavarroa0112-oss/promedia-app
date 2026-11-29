@@ -29,7 +29,8 @@ describe('DexieAcademicRepository (IndexedDB)', () => {
       expect(config.id).toBe('app-config');
       expect(config.scaleMax).toBe(5.0);
       expect(config.notaMinima).toBe(3.0);
-      expect(config.periodosPorAno).toBe(4);
+      expect(config.periodosPorAno).toBe(3);
+      expect(config.periodWeights).toEqual([30, 40, 30]);
     });
 
     it('debe guardar y recuperar modificaciones de configuración', async () => {
