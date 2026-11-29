@@ -3,6 +3,7 @@ import {
   checkForAppUpdate,
   compareSemver,
   evaluateVersionManifest,
+  parseManifestResponse,
   type VersionManifest,
 } from '@/lib/updater';
 
@@ -26,6 +27,33 @@ describe('Updater y comparador Semver (Sesión 17)', () => {
     expect(evaluateVersionManifest('1.2.0', manifest).status).toBe('up-to-date');
     expect(evaluateVersionManifest('1.1.0', manifest).status).toBe('optional-update');
     expect(evaluateVersionManifest('1.0.0', manifest).status).toBe('critical-update');
+  });
+
+  it('parseManifestResponse reconoce respuestas de GitHub Releases API y manifiestos estándar', () => {
+    // Manifiesto estándar
+    const standard = parseManifestResponse({
+      latestVersion: '1.0.1',
+      minVersion: '1.0.0',
+      apkUrl: 'https://github.com/promedia/releases/download/v1.0.1/app.apk',
+      notes: 'Nuevas funciones',
+    });
+    expect(standard?.latestVersion).toBe('1.0.1');
+    expect(standard?.apkUrl).toContain('app.apk');
+
+    // GitHub Releases API
+    const ghRelease = parseManifestResponse({
+      tag_name: 'v1.1.0',
+      body: 'Mejoras de cálculo',
+      assets: [
+        {
+          name: 'app-debug.apk',
+          browser_download_url: 'https://github.com/releases/download/v1.1.0/app-debug.apk',
+        },
+      ],
+    });
+    expect(ghRelease?.latestVersion).toBe('1.1.0');
+    expect(ghRelease?.apkUrl).toBe('https://github.com/releases/download/v1.1.0/app-debug.apk');
+    expect(ghRelease?.notes).toBe('Mejoras de cálculo');
   });
 
   it('checkForAppUpdate maneja respuestas exitosas y fallos de red en silencio', async () => {

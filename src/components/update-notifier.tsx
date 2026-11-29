@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { Download, X, AlertTriangle } from 'lucide-react';
 import { checkForAppUpdate, type VersionManifest } from '@/lib/updater';
 import { Modal, ModalActions } from '@/components/ui/modal';
@@ -75,13 +74,15 @@ export function UpdateNotifier() {
               'Hay una actualización importante disponible. Descárgala para conservar tus notas al día.'}
           </p>
           <ModalActions>
-            <Link
+            <a
               href={updateState.manifest.apkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className={buttonClasses({ variant: 'primary', size: 'md' })}
             >
               <Download size={15} />
               <span>Descargar versión {updateState.manifest.latestVersion}</span>
-            </Link>
+            </a>
           </ModalActions>
         </div>
       </Modal>
@@ -99,12 +100,14 @@ export function UpdateNotifier() {
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <Link
+          <a
             href={updateState.manifest.apkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-lg bg-[var(--color-brand-solid)] px-2.5 py-1 text-[11px] font-bold text-[var(--color-on-brand)]"
           >
             Actualizar
-          </Link>
+          </a>
           <button
             type="button"
             onClick={handleDismiss}
