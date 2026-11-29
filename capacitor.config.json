@@ -1,0 +1,15 @@
+{
+  "appId": "com.promedia.app",
+  "appName": "Promedia",
+  "webDir": "out",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "none",
+      "style": "dark",
+      "resizeOnFullScreen": false
+    }
+  }
+}

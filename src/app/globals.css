@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme="editorial"] {
+    color-scheme: light;
+
+    /* ── Astryx-inspired Semantic Palette (Light) ───────────────────── */
+    /* Backgrounds — Astryx: body #F1F4F7, surface #FFF, card #FFF, muted #0536590C */
+    --color-bg: #F1F4F7;
+    --color-surface: #FFFFFF;
+    --color-surface-raised: #FFFFFF;
+    --color-surface-muted: #ECEEF1;
+    --color-surface-card: #FFFFFF;
+    --color-overlay-hover: rgba(5, 54, 89, 0.05);
+    --color-overlay-pressed: rgba(5, 54, 89, 0.10);
+
+    /* Text — Astryx: primary #0A1317, secondary #445564, disabled #A4B0BC */
+    --color-text-primary: #0A1317;
+    --color-text-secondary: #445564;
+    --color-text-muted: #7A8A96;
+    --color-text-disabled: #A4B0BC;
+
+    /* Borders — Astryx: border #05365919, border-emphasized #CCD3DB */
+    --color-border: rgba(5, 54, 89, 0.10);
+    --color-border-strong: #CCD3DB;
+
+    /* Brand — Promedia dark-emerald (kept from original, adapted to Astryx semantics) */
+    --color-brand: #047857;
+    --color-brand-hover: #065F46;
+    --color-brand-soft: rgba(4, 120, 87, 0.12);
+    --color-brand-text: #065F46;
+    --color-brand-solid: #047857;
+    --color-brand-solid-hover: #065F46;
+    --color-on-brand: #FFFFFF;
+
+    /* Status — Astryx exact values */
+    --color-success: #0D8626;
+    --color-success-soft: rgba(13, 134, 38, 0.12);
+    --color-warning: #C07C00;
+    --color-warning-soft: rgba(226, 164, 0, 0.14);
+    --color-danger: #E3193B;
+    --color-danger-soft: rgba(227, 25, 59, 0.12);
+    --color-info: #0064E0;
+
+    /* Focus ring */
+    --color-focus: #047857;
+
+    /* Shadows — Astryx dual-layer system */
+    --shadow-low:  0px 1px 1px rgba(0,0,0,0.08), 0px 2px 8px  rgba(0,0,0,0.06);
+    --shadow-med:  0px 1px 2px rgba(0,0,0,0.08), 0px 4px 16px rgba(0,0,0,0.07);
+    --shadow-high: 0px 2px 2px rgba(0,0,0,0.08), 0px 8px 24px rgba(0,0,0,0.10);
+    --shadow-card:    var(--shadow-low);
+    --shadow-overlay: var(--shadow-high);
+
+    /* Charts */
+    --chart-grid: #E0E4E8;
+    --chart-line: #047857;
+    --chart-area: rgba(4, 120, 87, 0.10);
+    --chart-point: #047857;
+    --chart-point-active: #C07C00;
+
+    /* Radius — Astryx numeric scale (4dp base unit) */
+    --radius-inner:     4px;
+    --radius-element:   8px;
+    --radius-control:   8px;
+    --radius-container: 12px;
+    --radius-card:      16px;
+    --radius-page:      20px;
+    --radius-panel:     24px;
+    --radius-button:    9999px;
+    --radius-full:      9999px;
+
+    /* Type scale — Astryx base 14px × 1.2^step */
+    --font-size-xs:   0.625rem;    /* 10px */
+    --font-size-sm:   0.75rem;     /* 12px */
+    --font-size-base: 0.875rem;    /* 14px */
+    --font-size-lg:   1.0625rem;   /* 17px */
+    --font-size-xl:   1.25rem;     /* 20px */
+    --font-size-2xl:  1.5rem;      /* 24px */
+    --font-size-3xl:  1.8125rem;   /* 29px */
+
+    /* Control heights — Astryx */
+    --size-element-sm: 28px;
+    --size-element-md: 36px;
+    --size-element-lg: 42px;
+  }
+
+  [data-theme="intelligence"] {
+    color-scheme: dark;
+
+    /* ── Astryx-inspired Semantic Palette (Dark) ────────────────────── */
+    /* Astryx dark: body #111112, surface #1F1F22, card #1F1F22 */
+    --color-bg: #0E0E10;
+    --color-surface: #1C1C1E;
+    --color-surface-raised: #252528;
+    --color-surface-muted: #242428;
+    --color-surface-card: #1C1C1E;
+    --color-overlay-hover: rgba(255,255,255,0.06);
+    --color-overlay-pressed: rgba(255,255,255,0.12);
+
+    /* Text — Astryx: primary #DFE2E5, secondary #B0B5BB, disabled #6F747C */
+    --color-text-primary: #DFE2E5;
+    --color-text-secondary: #A0A8B0;
+    --color-text-muted: #6F747C;
+    --color-text-disabled: #505560;
+
+    /* Borders — Astryx: border #F2F4F619, border-emphasized #494D53 */
+    --color-border: rgba(242,244,246,0.10);
+    --color-border-strong: #494D53;
+
+    /* Brand — dark emerald adapted */
+    --color-brand: #10B981;
+    --color-brand-hover: #059669;
+    --color-brand-soft: rgba(16, 185, 129, 0.14);
+    --color-brand-text: #34D399;
+    --color-brand-solid: #047857;
+    --color-brand-solid-hover: #065F46;
+    --color-on-brand: #FFFFFF;
+
+    /* Status — Astryx dark exact values */
+    --color-success: #0D8626;
+    --color-success-soft: rgba(11, 153, 31, 0.18);
+    --color-warning: #FBCE03;
+    --color-warning-soft: rgba(226, 164, 0, 0.18);
+    --color-danger: #F5394F;
+    --color-danger-soft: rgba(245, 57, 79, 0.18);
+    --color-info: #3E9EFB;
+
+    /* Focus ring */
+    --color-focus: #10B981;
+
+    /* Shadows — Astryx dark */
+    --shadow-low:  0px 1px 1px rgba(0,0,0,0.25), 0px 2px 8px  rgba(0,0,0,0.25);
+    --shadow-med:  0px 1px 2px rgba(0,0,0,0.25), 0px 4px 16px rgba(0,0,0,0.30);
+    --shadow-high: 0px 2px 2px rgba(0,0,0,0.25), 0px 8px 24px rgba(0,0,0,0.40);
+    --shadow-card:    var(--shadow-low);
+    --shadow-overlay: var(--shadow-high);
+
+    /* Charts */
+    --chart-grid: #2C2C2E;
+    --chart-line: #10B981;
+    --chart-area: rgba(16, 185, 129, 0.12);
+    --chart-point: #34D399;
+    --chart-point-active: #FBCE03;
+
+    /* Radius — same scale both themes */
+    --radius-inner:     4px;
+    --radius-element:   8px;
+    --radius-control:   8px;
+    --radius-container: 12px;
+    --radius-card:      16px;
+    --radius-page:      20px;
+    --radius-panel:     24px;
+    --radius-button:    9999px;
+    --radius-full:      9999px;
+
+    /* Type scale — same both themes */
+    --font-size-xs:   0.625rem;
+    --font-size-sm:   0.75rem;
+    --font-size-base: 0.875rem;
+    --font-size-lg:   1.0625rem;
+    --font-size-xl:   1.25rem;
+    --font-size-2xl:  1.5rem;
+    --font-size-3xl:  1.8125rem;
+
+    /* Control heights */
+    --size-element-sm: 28px;
+    --size-element-md: 36px;
+    --size-element-lg: 42px;
+  }
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-base, 0.875rem);
+  line-height: 1.5;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  /* Astryx: system font stack — Inter first (loaded via next/font), then system fallbacks */
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+  letter-spacing: 0;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Astryx heading scale — semibold, optically neutral tracking */
+h1, h2, h3, h4, h5, h6, .font-serif-heading {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  line-height: 1.25;
+}
+
+/* Interface numbers — tabular figures for columnar alignment */
+.font-number, .font-sans-ui {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0;
+}
+
+/* Navigation labels — neutral tracking for short words */
+.nav-label {
+  letter-spacing: 0.005em;
+  font-feature-settings: "kern" 1;
+}
+
+/* Reset tap highlight color for mobile devices */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Dense list rows — Astryx pattern: dividers instead of card wrappers */
+.row-item {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.row-item:last-child { border-bottom: none; }
+
+/* Custom interactive classes — Smooth & Tactile Physics */
+button,
+[role="button"],
+.btn-brand,
+.btn-secondary {
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              filter 180ms ease;
+  will-change: transform;
+}
+
+button:active,
+[role="button"]:active,
+.btn-brand:active,
+.btn-secondary:active {
+  transform: scale(0.93) !important;
+  transition-duration: 60ms !important;
+}
+
+.btn-brand {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-brand-solid);
+  color: var(--color-on-brand);
+  font-weight: 600;
+  border-radius: var(--radius-button);
+}
+
+.btn-brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 10%, transparent 65%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 220ms ease, transform 280ms ease;
+  pointer-events: none;
+}
+
+.btn-brand:active::after {
+  opacity: 1;
+  transform: scale(1.5);
+  transition: 0ms;
+}
+
+.btn-brand:active {
+  filter: brightness(0.93);
+}
+
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  border-radius: var(--radius-button);
+}
+
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--color-overlay-hover) 10%, transparent 65%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 220ms ease, transform 280ms ease;
+  pointer-events: none;
+}
+
+.btn-secondary:active::after {
+  opacity: 1;
+  transform: scale(1.5);
+  transition: 0ms;
+}
+
+/* Accessible focus ring — Astryx tokens-focus */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus);
+}
+
+/* Hover effects — pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand:hover { filter: brightness(1.06); }
+  .btn-secondary:hover {
+    background-color: var(--color-overlay-hover);
+    border-color: var(--color-border-strong);
+  }
+  .row-hover:hover { background-color: var(--color-overlay-hover); }
+}
+
+/* Animations & Cinematic Page Transitions (Blur-to-Clear) */
+@keyframes page-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Staggered Cascade Animations */
+@keyframes reveal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.animate-reveal {
+  animation: reveal-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+
+/* Astryx Skeleton Shimmer Pre-render */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-muted);
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.8s infinite ease-in-out;
+}
+
+[data-theme="editorial"] .animate-shimmer::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.03) 20%,
+    rgba(0, 0, 0, 0.07) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
