@@ -1,17 +1,19 @@
 package com.promedia.app;
 
+import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.content.Intent;
-import android.app.PendingIntent;
+import android.content.SharedPreferences;
 import android.widget.RemoteViews;
 
 public class PromediaWidget extends AppWidgetProvider {
 
     public static final String PREFS_NAME = "PromediaWidgetPrefs";
     public static final String KEY_AVERAGE = "widget_average";
+    public static final String KEY_PROGRESS = "widget_progress";
     public static final String KEY_AT_RISK = "widget_at_risk";
     public static final String KEY_STREAK = "widget_streak";
     public static final String KEY_LAST_UPDATED = "widget_last_updated";
@@ -27,39 +29,42 @@ public class PromediaWidget extends AppWidgetProvider {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
 
         String average = prefs.getString(KEY_AVERAGE, "—");
+        int progress = Math.max(0, Math.min(100, prefs.getInt(KEY_PROGRESS, 0)));
         int atRisk = prefs.getInt(KEY_AT_RISK, -1);
-        int streak = prefs.getInt(KEY_STREAK, 0);
+        int streak = Math.max(0, prefs.getInt(KEY_STREAK, 0));
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_promedia);
 
-        // Promedio general
-        views.setTextViewText(R.id.widget_average, average.equals("—") ? "—" : average);
+        // Promedio general y barra dinámica
+        views.setTextViewText(R.id.widget_average, average);
+        views.setProgressBar(R.id.widget_progress, 100, average.equals("—") ? 0 : progress, false);
 
-        // Materias en riesgo
-        String atRiskText;
+        // Materias en riesgo y subtítulo
         if (atRisk < 0) {
-            atRiskText = "—";
+            views.setTextViewText(R.id.widget_at_risk, "—");
+            views.setTextViewText(R.id.widget_risk_subtitle, "Sin registros");
         } else if (atRisk == 0) {
-            atRiskText = "✅ Ninguna";
+            views.setTextViewText(R.id.widget_at_risk, "0");
+            views.setTextViewText(R.id.widget_risk_subtitle, "Todo al día");
         } else {
-            atRiskText = "⚠ " + atRisk;
+            views.setTextViewText(R.id.widget_at_risk, String.valueOf(atRisk));
+            views.setTextViewText(R.id.widget_risk_subtitle, "Requieren atención");
         }
-        views.setTextViewText(R.id.widget_at_risk, atRiskText);
 
-        // Racha
-        String streakText = streak > 0 ? "🔥 " + streak + (streak == 1 ? " día" : " días") : "—";
+        // Racha sin emojis
+        String streakText = streak + (streak == 1 ? " día" : " días");
         views.setTextViewText(R.id.widget_streak, streakText);
 
-        // Intent: tap en el título abre la app en el dashboard
+        // Tap en encabezado abre el dashboard
         Intent dashIntent = new Intent(context, MainActivity.class);
         dashIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent dashPending = PendingIntent.getActivity(
             context, 0, dashIntent,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
-        views.setOnClickPendingIntent(R.id.widget_title, dashPending);
+        views.setOnClickPendingIntent(R.id.widget_header, dashPending);
 
-        // Intent: botón "Registrar nota" abre la app en /materias
+        // Tap en "Registrar nota" abre /materias
         Intent registerIntent = new Intent(context, MainActivity.class);
         registerIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         registerIntent.putExtra("deeplink", "/materias");
@@ -76,7 +81,7 @@ public class PromediaWidget extends AppWidgetProvider {
     public static void refreshAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         int[] ids = manager.getAppWidgetIds(
-            new android.content.ComponentName(context, PromediaWidget.class)
+            new ComponentName(context, PromediaWidget.class)
         );
         if (ids != null && ids.length > 0) {
             for (int id : ids) {

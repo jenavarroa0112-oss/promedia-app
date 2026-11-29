@@ -6,6 +6,7 @@ import { calculateCurrentStreak } from '@/lib/utils/streak';
 interface WidgetBridgePlugin {
   updateData(options: {
     average: string;
+    progressPercent: number;
     atRisk: number;
     streak: number;
     lastUpdated: string;
@@ -27,8 +28,8 @@ export interface WidgetSyncInput {
 }
 
 /**
- * Calcula el resumen simplificado y lo envía al widget nativo de Android.
- * En Web/SSR o fuera de Capacitor es un no-op silencioso.
+ * Calcula el resumen simplificado y el progreso dinámico según la escala configurada,
+ * y los envía al widget nativo de Android. En Web/SSR es un no-op silencioso.
  */
 export async function syncWidgetData(input: WidgetSyncInput): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
@@ -39,15 +40,24 @@ export async function syncWidgetData(input: WidgetSyncInput): Promise<void> {
     const hasData = subjects.length > 0 && avg !== null;
 
     let atRisk = -1;
+    let progressPercent = 0;
+
     if (hasData) {
       const projection = projectYear(subjects, evaluations, config, categories);
       atRisk = projection.atRiskSubjects.length + projection.lostSubjects.length;
+
+      const scaleMin = Number.isFinite(config.scaleMin) ? config.scaleMin : 0;
+      const scaleMax = Number.isFinite(config.scaleMax) ? config.scaleMax : 5;
+      const span = scaleMax - scaleMin;
+      const pct = span > 0 ? ((avg - scaleMin) / span) * 100 : 0;
+      progressPercent = Math.max(0, Math.min(100, Math.round(pct)));
     }
 
     const streak = calculateCurrentStreak(config.streakLog);
 
     await WidgetBridge.updateData({
       average: hasData ? avg.toFixed(1) : '—',
+      progressPercent,
       atRisk,
       streak,
       lastUpdated: new Date().toISOString(),

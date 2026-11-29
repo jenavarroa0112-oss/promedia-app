@@ -51,6 +51,7 @@ public class WidgetBridgePlugin extends Plugin {
         Context context = getContext();
 
         String average = call.getString("average", "—");
+        int progressPercent = call.getInt("progressPercent", 0);
         int atRisk = call.getInt("atRisk", -1);
         int streak = call.getInt("streak", 0);
         String lastUpdated = call.getString("lastUpdated", "");
@@ -59,6 +60,7 @@ public class WidgetBridgePlugin extends Plugin {
             .getSharedPreferences(PromediaWidget.PREFS_NAME, Context.MODE_PRIVATE)
             .edit();
         editor.putString(PromediaWidget.KEY_AVERAGE, average);
+        editor.putInt(PromediaWidget.KEY_PROGRESS, progressPercent);
         editor.putInt(PromediaWidget.KEY_AT_RISK, atRisk);
         editor.putInt(PromediaWidget.KEY_STREAK, streak);
         editor.putString(PromediaWidget.KEY_LAST_UPDATED, lastUpdated);
