@@ -4,4 +4,6 @@
     <string name="title_activity_main">Promedia</string>
     <string name="package_name">com.promedia.app</string>
     <string name="custom_url_scheme">com.promedia.app</string>
+    <string name="widget_label">Promedia</string>
+    <string name="widget_description">Resumen rápido de promedio, materias en riesgo y acceso directo para registrar notas.</string>
 </resources>
